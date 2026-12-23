@@ -15,7 +15,7 @@ public class ConversionRecord {
     private final BigInteger decimalValue;
     private final LocalDateTime timestamp;
 
-    // Constructor
+    // Constructor untuk konversi baru
     public ConversionRecord(
             String originalNumber,
             String result,
@@ -23,13 +23,30 @@ public class ConversionRecord {
             NumberSystem destination,
             BigInteger decimalValue) {
 
+        this(
+                originalNumber,
+                result,
+                source,
+                destination,
+                decimalValue,
+                LocalDateTime.now());
+    }
+
+    // Constructor untuk membaca data CSV
+    public ConversionRecord(
+            String originalNumber,
+            String result,
+            NumberSystem source,
+            NumberSystem destination,
+            BigInteger decimalValue,
+            LocalDateTime timestamp) {
+
         this.originalNumber = originalNumber;
         this.result = result;
         this.source = source;
         this.destination = destination;
         this.decimalValue = decimalValue;
-
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = timestamp;
     }
 
     public String getOriginalNumber() {
@@ -60,7 +77,6 @@ public class ConversionRecord {
         return timestamp.format(formatter);
     }
 
-    // Menampilkan informasi riwayat
     @Override
     public String toString() {
 
@@ -71,5 +87,4 @@ public class ConversionRecord {
                 "\nBasis Tujuan   : " + destination.getInformation() +
                 "\nHasil          : " + result;
     }
-
 }
